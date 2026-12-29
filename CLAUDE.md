@@ -892,7 +892,9 @@ excluded from generic raw data rendering.
     `unknown`, a repeat of the same level, a `refresh`, a record over 48 hours
     old and a `level` outside the set go to the daily summary whatever their
     severity says, under a row key that says which way the level moved
-    (`agent_risk/critical-to-elevated:agent://...`). The mail's dedup key
+    (`agent_risk/critical-to-elevated:agent://...`). A `refresh` is one row per
+    level for the whole fleet (`agent_risk/high-refresh`), so a daily refresh
+    of many agents leaves room for the rows that moved. The mail's dedup key
     carries the level reached, so a rise to critical just after a rise to high
     is a second mail. `reasons` and every other member of `data` stay out of
     the mail, and no key joined the allowlist. The stem `idryx-risk` carries
@@ -900,7 +902,8 @@ excluded from generic raw data rendering.
     `tool_call_outcome` (medium) follow the severity floor like any type;
     an unrecognised `outcome` is read as `unknown`. *(test: the tests in
     `cmd/heraldyx/risk_test.go` and `internal/render/broker_test.go`,
-    `TestIdryxRiskStreamCarriesIdryxAndNothingElse`; gate:
+    `TestIdryxRiskStreamCarriesIdryxAndNothingElse`,
+    `TestTheDailyRefreshOfALargeFleetLeavesRoomInTheSummary`; gate:
     `scripts/agent-risk-mutants.sh`, two teeth cases; scenarios:
     `features/agent-risk-catalog.feature`)*
 

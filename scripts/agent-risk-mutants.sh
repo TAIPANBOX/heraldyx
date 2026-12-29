@@ -44,6 +44,8 @@ M = [
      PKG, "TestAnUnansweredToolCallSaysTheToolMayHaveRun", "abandoned reads as unknown"),
     ("M13", "internal/stream/stream.go", '"idryx-risk":       {"idryx"},', '"idryx-risk-off":   {"idryx"},',
      "./internal/stream", "TestIdryxRiskStreamCarriesIdryxAndNothingElse", "idryx's risk stream is not idryx's"),
+    ("M14", RISK, 'return e.Type + "/" + level + "-refresh"', 'return e.Type + "/" + level + "-refresh:" + e.AgentID',
+     "./internal/rule", "TestTheDailyRefreshOfALargeFleetLeavesRoomInTheSummary", "a refresh is a row for every agent"),
 ]
 
 def go(*args):

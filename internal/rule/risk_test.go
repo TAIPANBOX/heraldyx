@@ -2,6 +2,7 @@ package rule
 
 import (
 	"encoding/json"
+	"fmt"
 	"testing"
 	"time"
 
@@ -45,6 +46,25 @@ func TestEachUnmailedRiskRecordHasItsOwnSummaryRow(t *testing.T) {
 		if st.Digest[c.row+":agent://acme/biller"] != 1 {
 			t.Errorf("%v: the summary holds %v, want %s", c.data, st.Digest, c.row)
 		}
+	}
+}
+
+// A refresh comes once a day for every agent there is. One row for each would
+// fill the summary, which holds [maxDigestKeys] keys, with nothing that moved.
+func TestTheDailyRefreshOfALargeFleetLeavesRoomInTheSummary(t *testing.T) {
+	cfg := DefaultConfig()
+	st := NewState()
+	const agents = maxDigestKeys + 100
+	for i := range agents {
+		e := risk(event.SeverityHigh, map[string]any{"level": "high", "previous": "high", "refresh": true})
+		e.AgentID = fmt.Sprintf("agent://acme/a%d", i)
+		if got := Decide(cfg, st, e, t0); got != Digest {
+			t.Fatalf("agent %d: %v, want digest", i, got)
+		}
+	}
+	if len(st.Digest) != 1 || st.Digest["agent_risk/high-refresh"] != agents {
+		t.Fatalf("the summary holds %d rows and counts %d, want one row counting %d",
+			len(st.Digest), st.Digest["agent_risk/high-refresh"], agents)
 	}
 }
 

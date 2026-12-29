@@ -78,8 +78,8 @@ func TestARefreshOrAFallIsNeverAMail(t *testing.T) {
 		{"to unknown", "unknown", "critical", "", "agent_risk/critical-to-unknown:"},
 		{"to baseline", "baseline", "high", "", "agent_risk/high-to-baseline:"},
 		{"high repeated", "high", "high", "", "agent_risk/high-unchanged:"},
-		{"a refresh", "critical", "critical", `,"refresh":true`, "agent_risk/critical-refresh:"},
-		{"a refresh naming a lower level", "critical", "elevated", `,"refresh":true`, "agent_risk/critical-refresh:"},
+		{"a refresh", "critical", "critical", `,"refresh":true`, "agent_risk/critical-refresh"},
+		{"a refresh naming a lower level", "critical", "elevated", `,"refresh":true`, "agent_risk/critical-refresh"},
 		{"a first record below high", "elevated", "", "", "agent_risk/elevated-first:"},
 	} {
 		b := newStreamBench(t, "info")
@@ -88,8 +88,12 @@ func TestARefreshOrAFallIsNeverAMail(t *testing.T) {
 		if n := b.messages(t); n != 0 {
 			t.Errorf("%s: mailed:\n%s", c.name, b.out(t))
 		}
-		if !strings.Contains(b.digestKeys(), c.row+biller) {
-			t.Errorf("%s: the daily summary holds %q, want %s%s", c.name, b.digestKeys(), c.row, biller)
+		want := c.row
+		if strings.HasSuffix(want, ":") {
+			want += biller // a refresh is counted for the fleet, not by agent
+		}
+		if !strings.Contains(b.digestKeys(), want) {
+			t.Errorf("%s: the daily summary holds %q, want %s", c.name, b.digestKeys(), want)
 		}
 	}
 }

@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/TAIPANBOX/heraldyx/actions/workflows/ci.yml/badge.svg)](https://github.com/TAIPANBOX/heraldyx/actions/workflows/ci.yml)
 ![Go](https://img.shields.io/badge/go-1.27-00ADD8.svg)
-![tests](https://img.shields.io/badge/tests-555-brightgreen.svg)
+![tests](https://img.shields.io/badge/tests-556-brightgreen.svg)
 ![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)
 ![Version](https://img.shields.io/badge/version-v0.10.1-success.svg)
 
@@ -516,7 +516,8 @@ rises to `high` or `critical`, naming both levels, or saying that no earlier
 level is on record. A fall, `unknown`, the same level again, a `refresh`, a
 record over 48 hours old and a level this build does not know wait for the
 daily summary, whatever their severity, as a row such as
-`agent_risk/critical-to-elevated:agent://...`. The mail carries no reasons: they
+`agent_risk/critical-to-elevated:agent://...`. A `refresh` is counted per level
+for the whole fleet (`agent_risk/high-refresh`). The mail carries no reasons: they
 stay in Idryx. Idryx writes these to `idryx-risk.ndjson`.
 
 **A tool call that ended without an answer may still have run.**

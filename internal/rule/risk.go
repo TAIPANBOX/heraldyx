@@ -78,7 +78,9 @@ func riskDigestKey(e event.Event, now time.Time) string {
 	case !ok:
 		move = "unrecognised"
 	case refresh:
-		move += "-refresh"
+		// One row for the whole fleet: every agent restates its level once a
+		// day, and a row for each would crowd out the rows that moved.
+		return e.Type + "/" + level + "-refresh"
 	case e.Data["previous"] == nil:
 		move += "-first"
 	default:

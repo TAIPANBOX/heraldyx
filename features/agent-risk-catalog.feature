@@ -11,7 +11,7 @@ Feature: A rising risk level is one mail
   Scenario: The first record of an agent is already high
     Given an agent_risk record at high or critical with no previous level
     When it is read
-    Then one mail goes and says it is the first level recorded
+    Then one mail goes and says no earlier level is on record
   # @test:TestAFirstRiskRecordAtHighOrCriticalIsMailed
 
   Scenario: The level falls, repeats, is unknown or is restated

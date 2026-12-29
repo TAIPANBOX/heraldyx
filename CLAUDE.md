@@ -887,8 +887,8 @@ excluded from generic raw data rendering.
     critical, and only its level words are read into the mail.** agent-passport
     SPEC 6.2: five levels, `critical > high > elevated > unknown > baseline`,
     and no data is `unknown`, never `baseline`. A rise names both levels. A
-    first record (no `previous`) at high or critical is mailed and says it is
-    the first, and so is one whose `previous` this build does not know. A fall,
+    record with no `previous` at high or critical is mailed and says no earlier
+    level is on record, and so is one whose `previous` this build does not know. A fall,
     `unknown`, a repeat of the same level, a `refresh`, a record over 48 hours
     old and a `level` outside the set go to the daily summary whatever their
     severity says, under a row key that says which way the level moved

@@ -19,7 +19,7 @@ func riskQualify(e event.Event, p phrasing) phrasing {
 	case known:
 		p.what = "rose to " + level + " risk, from " + previous
 	case e.Data["previous"] == nil:
-		p.what = "is at " + level + " risk, the first level Idryx has recorded for it"
+		p.what = "is at " + level + " risk, with no earlier level on record"
 	default:
 		p.what = "is at " + level + " risk; this build does not know the level it had before"
 	}

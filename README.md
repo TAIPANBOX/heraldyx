@@ -512,8 +512,8 @@ have sent an operator somewhere useless. See `CLAUDE.md`.
 Idryx's one level for one agent (agent-passport SPEC 6.2): `critical`, `high`,
 `elevated`, `unknown` or `baseline`, where `unknown` means a source Idryx needs
 was not read and is never the same as `baseline`. One mail goes when the level
-rises to `high` or `critical`, naming both levels, or saying that it is the
-first one recorded. A fall, `unknown`, the same level again, a `refresh`, a
+rises to `high` or `critical`, naming both levels, or saying that no earlier
+level is on record. A fall, `unknown`, the same level again, a `refresh`, a
 record over 48 hours old and a level this build does not know wait for the
 daily summary, whatever their severity, as a row such as
 `agent_risk/critical-to-elevated:agent://...`. The mail carries no reasons: they

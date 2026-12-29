@@ -61,7 +61,7 @@ func TestAFirstRiskRecordAtHighOrCriticalIsMailed(t *testing.T) {
 		b := newStreamBench(t, "high")
 		b.put(t, "idryx-risk", riskLine(biller, level, "", "", t0))
 		b.poll(t0)
-		want := "is at " + level + " risk, the first level Idryx has recorded for it"
+		want := "is at " + level + " risk, with no earlier level on record"
 		if b.messages(t) != 1 || !strings.Contains(b.out(t), want) {
 			t.Fatalf("%s with no previous: want one mail saying %q, got:\n%s", level, want, b.out(t))
 		}

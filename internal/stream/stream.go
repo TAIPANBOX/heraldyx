@@ -89,6 +89,9 @@ var knownSources = []string{
 //     invariant 7) and the witness already appends keyryx.ndjson. Two
 //     appenders on one file is the race the tokenfuse rows above avoid, so
 //     custody's file is its own, and it carries keyryx and nothing else.
+//   - idryx-risk: idryx's risk levels (agent-passport SPEC 6.2, the
+//     agent_risk paragraphs: a stream of its own, one source). Listed ahead
+//     of the idryx release that writes it, as that registry row is.
 //
 // Deliberately NOT here: demo. `taipan demo` writes one synthetic file whose
 // lines are attributed to six planes (taipan src/commands/demo.rs,
@@ -108,6 +111,7 @@ var exceptions = map[string][]string{
 	"tokenfuse-mcp":    {"tokenfuse"},
 	"tokenfuse-openai": {"tokenfuse"},
 	"keyryx-custody":   {"keyryx"},
+	"idryx-risk":       {"idryx"},
 }
 
 // Policy maps a stream stem to the sources it may carry.

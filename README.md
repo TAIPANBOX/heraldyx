@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/TAIPANBOX/heraldyx/actions/workflows/ci.yml/badge.svg)](https://github.com/TAIPANBOX/heraldyx/actions/workflows/ci.yml)
 ![Go](https://img.shields.io/badge/go-1.27-00ADD8.svg)
-![tests](https://img.shields.io/badge/tests-540-brightgreen.svg)
+![tests](https://img.shields.io/badge/tests-556-brightgreen.svg)
 ![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)
 ![Version](https://img.shields.io/badge/version-v0.10.1-success.svg)
 
@@ -154,7 +154,7 @@ the period (default 24, `0` turns it off). The absence of the mail is the
 signal: if it stops arriving, this process or its mail path is down.
 
 <details>
-<summary><b>The 63 event types this build has a sentence for</b> (anything else still arrives, and says so)</summary>
+<summary><b>The 66 event types this build has a sentence for</b> (anything else still arrives, and says so)</summary>
 
 <br>
 
@@ -208,6 +208,9 @@ for, and the link still opens the console at it.
 | `witness_root_equivocated` | found two different record-plane roots for one size of the trail (see below) |
 | `key_rotated` | rotated a signing key (the new kid and the one it replaced are in the mail; see below) |
 | `key_revoked` | revoked a signing key (the key name, kid and algorithm are in the mail; see below) |
+| `agent_risk` | rose to high or critical risk in Idryx's reading (both levels are in the subject; a fall, `unknown` and a daily restatement wait for the summary; see below) |
+| `tool_call_cancelled` | had a tool call cancelled by its caller (the mail says whether the tool may have run; see below) |
+| `tool_call_outcome` | made a tool call that got no answer, or that the broker stopped waiting for, and the tool may have run (see below) |
 | `anomaly_triaged` | was given a spend anomaly to investigate |
 | `anomaly_explained` | wrote up what caused a spend anomaly |
 | `anomaly_accepted` | had its explanation of a spend anomaly accepted |
@@ -504,6 +507,24 @@ that existed on 2026-08-03 were wrong, and each was wrong in a way that would
 have sent an operator somewhere useless. See `CLAUDE.md`.
 
 </details>
+
+**A risk level is mailed when it rises, not when it is high.** `agent_risk` is
+Idryx's one level for one agent (agent-passport SPEC 6.2): `critical`, `high`,
+`elevated`, `unknown` or `baseline`, where `unknown` means a source Idryx needs
+was not read and is never the same as `baseline`. One mail goes when the level
+rises to `high` or `critical`, naming both levels, or saying that no earlier
+level is on record. A fall, `unknown`, the same level again, a `refresh`, a
+record over 48 hours old and a level this build does not know wait for the
+daily summary, whatever their severity, as a row such as
+`agent_risk/critical-to-elevated:agent://...`. A `refresh` is counted per level
+for the whole fleet (`agent_risk/high-refresh`). The mail carries no reasons: they
+stay in Idryx. Idryx writes these to `idryx-risk.ndjson`.
+
+**A tool call that ended without an answer may still have run.**
+`tool_call_cancelled` (low) and `tool_call_outcome` (medium) sit below the
+default floor, so they reach the daily summary unless
+`HERALDYX_MIN_SEVERITY` is lowered. Their mail says the tool may have run,
+except for a cancellation the broker reports as never having left it.
 
 `budget_threshold` is the "approaching the line" signal, and it is deliberately
 one band below the incident it precedes: nothing has gone wrong yet, and an

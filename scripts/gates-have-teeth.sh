@@ -176,6 +176,18 @@ py() { printf 'def edit(p, a, b):\n    s = open(p).read()\n    assert a in s, "p
 
 echo "=== faults each gate must catch ==="
 
+# Invariant 40's mutant script: a killing test that no longer asserts, and an
+# anchor the code has moved away from, must both be red rather than "killed".
+run_case "agent-risk-mutants: a killing test stops asserting" fail \
+	'MUTANTS=M7 ./scripts/agent-risk-mutants.sh' \
+	"$(py 'edit("cmd/heraldyx/risk_test.go", "func TestARiskRiseIsDeduplicatedByTheLevelItReached(t *testing.T) {\n\tb := newStreamBench(t, \"high\")", "func TestARiskRiseIsDeduplicatedByTheLevelItReached(t *testing.T) {\n\tif t != nil {\n\t\treturn\n\t}\n\tb := newStreamBench(t, \"high\")")')" \
+	"SURVIVED"
+
+run_case "agent-risk-mutants: an anchor moves away" fail \
+	'MUTANTS=M5 ./scripts/agent-risk-mutants.sh' \
+	"$(py 'edit("internal/rule/risk.go", "riskOrder[level] < riskOrder[\"high\"]", "riskOrder[\"high\"] > riskOrder[level]")')" \
+	"STALE"
+
 # The whole invariant in one line: SMTP lives in internal/deliver and nowhere
 # else. The blank import resolves without changing behaviour, so the tree still
 # builds and the gate fails on what it is for rather than on a broken package.

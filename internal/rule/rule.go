@@ -222,6 +222,9 @@ func Key(e event.Event) string {
 	if k, ok := dependencyKey(e); ok {
 		return k
 	}
+	if e.Type == riskType {
+		return riskKey(e)
+	}
 	return e.Type + ":" + Subject(e)
 }
 
@@ -238,6 +241,13 @@ func IncidentID(e event.Event) string {
 // record what it decided. The mutation is the point: dedup and the ceiling are
 // both memory, and a decision that does not remember itself is not a limit.
 func Decide(cfg Config, st *State, e event.Event, now time.Time) Verdict {
+	// An agent_risk record is mailed only for a rise to high or critical.
+	// Everything else it can say goes to the daily summary, whatever its
+	// severity and wherever the operator put the floor.
+	if e.Type == riskType && (!riskRise(e, now) || Rank(e.Severity) < cfg.MinRank) {
+		st.NoteDigestKey(riskDigestKey(e, now), now)
+		return Digest
+	}
 	return DecideFrom(cfg, st, Key(e), e.Severity, e.Source, now)
 }
 

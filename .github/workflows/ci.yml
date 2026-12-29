@@ -76,6 +76,11 @@ jobs:
       - name: every scenario is bound to a test, both ways
         run: ./scripts/features-are-bound.sh
 
+      # Invariant 40's named mutants: each fault planted alone must fail the
+      # test named beside it, on an assertion.
+      - name: the agent_risk mutants are all killed
+        run: ./scripts/agent-risk-mutants.sh
+
       - name: no pipe ends in a grep that leaves early
         run: ./scripts/no-reader-leaves-a-pipe-early.sh
 

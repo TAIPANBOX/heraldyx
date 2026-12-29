@@ -883,6 +883,27 @@ var catalog = map[string]phrasing{
 		did:  "Someone holding a vouchryx revoke key revoked every token issued so far that names this agent anywhere in a delegation chain. Enforcement points that poll vouchryx's revocation list refuse those tokens once they next read it.",
 		next: "Nothing automatic. Check that the revocation was planned, and if it answered a compromise, what this agent did before it. A token issued to this agent after the revocation is not covered by it unless the agent was also banned.",
 	},
+	// idryx's level for one agent (agent-passport SPEC 6.2). The sentence that
+	// names the levels is [riskQualify]'s; `reasons` and every other member of
+	// `data` stay out of the mail.
+	"agent_risk": {
+		what: "has a risk level from Idryx",
+		did:  "Nothing. Idryx reads and scores; it changes no permission, no directory and no agent.",
+		next: "Nothing automatic. Scoring an agent does not stop it. The reasons for the level are not in this mail: they are in Idryx's record for this agent.",
+	},
+	// The broker's two records about how a tool call ended (agent-passport
+	// SPEC 6.2). The wording claims what the event says and nothing about which
+	// release writes it.
+	"tool_call_cancelled": {
+		what: "had a tool call cancelled by its caller",
+		did:  "Nothing. The caller asked for the call to stop before an answer came back.",
+		next: "Nothing automatic. A request to stop is no evidence that the tool stopped, so the tool may have run: check what it was meant to change before it is run again.",
+	},
+	"tool_call_outcome": {
+		what: "made a tool call that got no answer, and the tool may have run",
+		did:  "Nothing. The broker waited, got no answer it could use, and told the caller so.",
+		next: "Nothing automatic. The tool may have run: check what it was meant to change before it is run again.",
+	},
 	"chain_restarted": {
 		what: "found a hash chain starting again partway through an event stream",
 		did:  "Nothing. agent-conform read the stream and found a line that begins a new chain after the first line. It reports that and changes nothing, and this box did not either.",
@@ -939,6 +960,12 @@ func qualify(e event.Event, p phrasing) phrasing {
 		return keySubject(e, p)
 	case "delegation_issued", "delegation_denied", "delegation_revoked":
 		return vouchryxQualify(e, p)
+	case "agent_risk":
+		return riskQualify(e, p)
+	case "tool_call_cancelled":
+		return cancelledQualify(e, p)
+	case "tool_call_outcome":
+		return outcomeQualify(e, p)
 	default:
 		return p
 	}
@@ -1927,6 +1954,12 @@ func describe(e event.Event) string {
 // factLine renders the allowlisted parts of `data` as one line, or "" when
 // nothing survived the allowlist.
 func factLine(e event.Event) string {
+	// An agent_risk mail is its two level words and nothing else out of
+	// `data`, whatever a record carries under an allowlisted key.
+	if e.Type == "agent_risk" {
+		return ""
+	}
+
 	if e.Type == "run_stalled" {
 		var parts []string
 		if n, ok := observationMillis(e.Data["last_call_millis"]); ok && n <= 253402300799999 {

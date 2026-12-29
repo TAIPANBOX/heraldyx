@@ -50,3 +50,20 @@ func TestACancelledToolCallSaysWhetherTheToolMayHaveRun(t *testing.T) {
 		t.Errorf("may_have_run false:\n%s", m.Body)
 	}
 }
+
+func TestARiskSentencePrintsOnlyTheFiveLevels(t *testing.T) {
+	for _, c := range []struct {
+		data    map[string]any
+		subject string
+	}{
+		{map[string]any{"level": "critical", "previous": "unknown"}, "rose to critical risk, from unknown"},
+		{map[string]any{"level": "high"}, "is at high risk, with no earlier level on record"},
+		{map[string]any{"level": "high", "previous": "pwned"}, "is at high risk; this build does not know the level it had before"},
+		{map[string]any{"level": "pwned"}, "has a risk level from Idryx"},
+	} {
+		m := Event(cfg(), brokerEvent("agent_risk", event.SeverityHigh, c.data), now, "", nil)
+		if !strings.Contains(m.Subject, c.subject) || strings.Contains(m.Subject+m.Body, "pwned") {
+			t.Errorf("%v: %q", c.data, m.Subject)
+		}
+	}
+}

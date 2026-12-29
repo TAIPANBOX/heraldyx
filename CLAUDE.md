@@ -683,7 +683,7 @@ excluded from generic raw data rendering.
     `TestRetainedKeysAreRenderedOnlyForTheRetainedTypes`,
     `TestOnlyTheRetainedKeysTheSentencesPrintJoinTheAllowlist`,
     `TestRetainedValuesReachTheMailOnlyThroughTheAllowlist`,
-    `TestTheCatalogDescribesSixtyThreeTypes`, all in
+    `TestTheCatalogDescribesSixtySixTypes`, all in
     `internal/render/retained_test.go`; scenarios:
     `features/tokenfuse-retained-catalog.feature`, 16 scenarios, each bound to
     a named test both ways, held by `scripts/features-are-bound.sh`; three

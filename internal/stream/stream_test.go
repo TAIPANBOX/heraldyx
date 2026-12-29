@@ -237,3 +237,17 @@ func TestKeyryxCustodyIsAnExceptionCarryingKeyryxOnly(t *testing.T) {
 		}
 	}
 }
+
+// idryx writes its risk levels to a stream of its own (agent-passport SPEC
+// 6.2, the agent_risk paragraphs).
+func TestIdryxRiskStreamCarriesIdryxAndNothingElse(t *testing.T) {
+	p := Default()
+	if got := p.Check("idryx-risk", "idryx"); got != Allowed {
+		t.Fatalf("idryx-risk.ndjson carrying idryx: %v, want Allowed", got)
+	}
+	for _, other := range []string{"wardryx", "idryx-risk", "tokenfuse"} {
+		if got := p.Check("idryx-risk", other); got != Foreign {
+			t.Errorf("idryx-risk.ndjson carrying %s: %v, want Foreign", other, got)
+		}
+	}
+}

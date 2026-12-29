@@ -429,10 +429,11 @@ func TestRetainedValuesReachTheMailOnlyThroughTheAllowlist(t *testing.T) {
 
 // The catalog's size, pinned beside the README's gated count: 48 before
 // tokenfuse's two retained types, 50 with them.
-func TestTheCatalogDescribesSixtyThreeTypes(t *testing.T) {
+func TestTheCatalogDescribesSixtySixTypes(t *testing.T) {
 	// 50 before keyryx: its nine types and agent-conform's chain_restarted
-	// (keyryx.go) took the count to 60, and vouchryx's three to 63.
-	if got := len(catalog); got != 63 {
-		t.Errorf("the catalog holds %d types, want 63", got)
+	// (keyryx.go) took the count to 60, vouchryx's three to 63, and agent_risk with
+	// the broker's two to 66.
+	if got := len(catalog); got != 66 {
+		t.Errorf("the catalog holds %d types, want 66", got)
 	}
 }

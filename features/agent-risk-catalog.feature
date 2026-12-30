@@ -55,3 +55,15 @@ Feature: A rising risk level is one mail
     When a line in it claims a source
     Then only idryx is accepted
   # @test:TestIdryxRiskStreamCarriesIdryxAndNothingElse
+
+  Scenario: The record exactly as idryx writes it
+    Given a record that carries the run_id of idryx's own serve process
+    When its mail is rendered with a console address
+    Then the subject, the first sentence and both links name the agent
+  # @test:TestTheRecordIdryxWritesIsOneMailWithAConsoleLink
+
+  Scenario: A hostile agent id in a risk record
+    Given an agent id with line breaks, control characters and thousands of bytes
+    When its mail is rendered
+    Then the id is escaped and bounded and no agent link is offered
+  # @test:TestAHostileAgentIDInARiskRecordIsEscapedAndBounded

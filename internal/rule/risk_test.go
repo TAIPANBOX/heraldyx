@@ -100,3 +100,16 @@ func TestARiskRiseReadAgainAfterARestartIsNotMailedTwice(t *testing.T) {
 		t.Fatalf("read again after a restart: %v", got)
 	}
 }
+
+// idryx puts its own serve process in run_id, on every record of every agent.
+// A level is about the agent, so that is what the mail and its link name.
+func TestARiskRecordIsAboutItsAgentNotTheRunThatWroteIt(t *testing.T) {
+	e := risk(event.SeverityHigh, map[string]any{"level": "high"})
+	e.RunID = "idryx-1"
+	if got := Subject(e); got != e.AgentID {
+		t.Errorf("subject %q, want the agent", got)
+	}
+	if got, want := IncidentID(e), "agent_risk:agent://acme/biller"; got != want {
+		t.Errorf("incident id %q, want %q", got, want)
+	}
+}

@@ -1938,6 +1938,11 @@ func consoleBase(cfg Config) string { return strings.TrimRight(cfg.ConsoleURL, "
 // Both readings stay open in the wording, because both are worth acting on: an
 // agent may be doing this, or something may be using its name.
 func describe(e event.Event) string {
+	// idryx's run_id on an agent_risk record is its serve process, not a run of
+	// the agent (see [rule.Subject]).
+	if e.Type == "agent_risk" {
+		e.RunID = ""
+	}
 	if passport.IsClaimedSubject(e.AgentID) {
 		inner, _ := passport.ClaimedInner(e.AgentID)
 		if e.RunID != "" {

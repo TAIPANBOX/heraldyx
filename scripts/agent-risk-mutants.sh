@@ -46,6 +46,10 @@ M = [
      "./internal/stream", "TestIdryxRiskStreamCarriesIdryxAndNothingElse", "idryx's risk stream is not idryx's"),
     ("M14", RISK, 'return e.Type + "/" + level + "-refresh"', 'return e.Type + "/" + level + "-refresh:" + e.AgentID',
      "./internal/rule", "TestTheDailyRefreshOfALargeFleetLeavesRoomInTheSummary", "a refresh is a row for every agent"),
+    ("M15", "internal/rule/rule.go", 'e.RunID != "" && e.Type != riskType', 'e.RunID != ""',
+     "./internal/rule", "TestARiskRecordIsAboutItsAgentNotTheRunThatWroteIt", "the writer's run is the subject"),
+    ("M16", RENDER, 'if e.Type == "agent_risk" {\n\t\te.RunID = ""', 'if e.Type == "agent_risk" && false {\n\t\te.RunID = ""',
+     CMD, "TestTheRecordIdryxWritesIsOneMailWithAConsoleLink", "the mail calls idryx's process the run"),
 ]
 
 def go(*args):

@@ -900,8 +900,12 @@ excluded from generic raw data rendering.
     the mail, and no key joined the allowlist. The stem `idryx-risk` carries
     `idryx` and nothing else. The broker's `tool_call_cancelled` (low) and
     `tool_call_outcome` (medium) follow the severity floor like any type;
-    an unrecognised `outcome` is read as `unknown`. *(test: the tests in
-    `cmd/heraldyx/risk_test.go` and `internal/render/broker_test.go`,
+    an unrecognised `outcome` is read as `unknown`. The mail and its links name
+    the agent, never the `run_id`, which on these records is idryx's own serve
+    process (`@claude 2026-12-30`). *(test: the tests in
+    `cmd/heraldyx/risk_test.go`, `cmd/heraldyx/risk_contract_test.go` (the
+    record as idryx writes it),
+    `TestARiskRecordIsAboutItsAgentNotTheRunThatWroteIt` and `internal/render/broker_test.go`,
     `TestIdryxRiskStreamCarriesIdryxAndNothingElse`,
     `TestTheDailyRefreshOfALargeFleetLeavesRoomInTheSummary`; gate:
     `scripts/agent-risk-mutants.sh`, two teeth cases; scenarios:

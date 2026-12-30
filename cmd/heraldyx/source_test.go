@@ -100,7 +100,7 @@ func newStreamBenchEnv(t *testing.T, minSeverity, streams string, extra map[stri
 	}
 	b := &streamBench{dir: events, mail: mail, snap: snap}
 	b.poll = func(now time.Time) {
-		cycle(cfg, rcfg, render.Config{Box: cfg.Box}, w, snap, deliver.NewFile(mail),
+		cycle(cfg, rcfg, render.Config{Box: cfg.Box, ConsoleURL: cfg.ConsoleURL}, w, snap, deliver.NewFile(mail),
 			journal, passport.Open(""), fleet.New(), now)
 	}
 	return b

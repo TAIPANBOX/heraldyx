@@ -162,9 +162,13 @@ func DefaultConfig() Config {
 // agent. It is the second half of the dedup key, and it is also what a human
 // reads first in the subject line.
 //
+// An agent_risk record is the exception: its run_id is idryx's own serve
+// process, the same on every agent's record, and the level is about the agent
+// (@claude 2026-12-30).
+//
 // Never empty for a well-formed event: the envelope requires `agent_id`.
 func Subject(e event.Event) string {
-	if e.RunID != "" {
+	if e.RunID != "" && e.Type != riskType {
 		return e.RunID
 	}
 	return e.AgentID
